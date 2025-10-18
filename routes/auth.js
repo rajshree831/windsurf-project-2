@@ -1,0 +1,26 @@
+const express = require('express');
+const router = express.Router();
+const authController = require('../controllers/authController');
+const auth = require('../middleware/auth');
+
+// @route   POST api/auth/register/customer
+// @desc    Register a new customer
+// @access  Public
+router.post('/register/customer', authController.registerCustomer);
+
+// @route   POST api/auth/register/provider
+// @desc    Register a new service provider
+// @access  Public
+router.post('/register/provider', authController.registerProvider);
+
+// @route   POST api/auth/login
+// @desc    Authenticate user & get token
+// @access  Public
+router.post('/login', authController.login);
+
+// @route   GET api/auth/me
+// @desc    Get current user
+// @access  Private
+router.get('/me', auth, authController.getMe);
+
+module.exports = router;
